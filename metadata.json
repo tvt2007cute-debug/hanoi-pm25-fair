@@ -1,0 +1,34 @@
+{
+  "title": "Chuỗi ngày PM2.5 và khí tượng khu vực Hà Nội, 2019–2024 (dữ liệu phái sinh đã làm sạch)",
+  "creators": [{"name": "<Trần Văn Tài>", "affiliation": "<Trường ĐH sư phạm-ĐH Đà Nẵng>"}],
+  "publicationYear": 2026,
+  "resourceType": "Dataset (derived)",
+  "description": "Trung vị ngày PM2.5 giữa các cảm biến trong bán kính 25 km quanh 21.0285N, 105.8542E (OpenAQ v3), ghép với T2M, RH2M, WS2M, PRECTOTCORR (NASA POWER). Mã tái lập: notebook đi kèm.",
+  "temporalCoverage": "2019-01-01/2024-12-31",
+  "spatialCoverage": {"place": "Hà Nội, Việt Nam", "point": {"lat": 21.0285, "lon": 105.8542}, "radius_m": 25000},
+  "sources": [
+    {"name": "OpenAQ API v3", "url": "https://docs.openaq.org", "accessed": "<YYYY-MM-DD>", "license": "<giấy phép TỪNG nhà cung cấp – kiểm tra>", "providers": "<liệt kê từ cột provider>"},
+    {"name": "NASA POWER Daily API", "url": "https://power.larc.nasa.gov", "accessed": "<YYYY-MM-DD>", "license": "<điều khoản sử dụng NASA POWER – kiểm tra>"}
+  ],
+  "variables": [
+    {"name": "17h", "type": "27", "unit": "2026-11-27", "note": "Ngày theo giờ địa phương"},
+    {"name": "pm25", "type": "float", "unit": "µg/m3", "note": "Trung vị giữa cảm biến; NaN nếu không có số liệu hợp lệ"},
+    {"name": "n_sensors", "type": "int", "unit": "count"},
+    {"name": "T2M", "type": "float", "unit": "°C", "note": "Nhiệt độ ở 2 m"},
+    {"name": "RH2M", "type": "float", "unit": "%", "note": "Độ ẩm tương đối ở 2 m"},
+    {"name": "WS2M", "type": "float", "unit": "m/s", "note": "Tốc độ gió ở 2 m"},
+    {"name": "RAIN", "type": "float", "unit": "mm/ngày", "note": "PRECTOTCORR của NASA POWER"},
+    {"name": "month, year, season", "type": "derived", "note": "season: winter=12,1,2; summer=6,7,8; other"},
+    {"name": "z_rob, outlier", "type": "derived", "note": "z-robust trên log(PM2.5); outlier = |z|>4 (chỉ gắn cờ)"}
+  ],
+  "missingValueCodes": {"nasa_power_raw": -999, "processed": "NaN/rỗng"},
+  "processing": "Xem outputs/processing_log.csv (T0–T8) và notebook mục 3.",
+  "provenance": {"code": "hanoi_pm25_fair_notebook.ipynb", "seed": 20261127, "checksums": "outputs/results.json -> checksums", "environment": "outputs/environment.txt"},
+  "rights": "<Giấy phép đề xuất cho phần phái sinh + mã: CC BY 4.0 (dữ liệu) / MIT (mã) – chỉ khi giấy phép nguồn cho phép>",
+  "identifier": "<DOI Zenodo sau khi tải lên>",
+  "version": "1.0.0",
+  "language": "vi",
+  "keywords": ["PM2.5", "Hà Nội", "chất lượng không khí", "FAIR", "tái lập"],
+  "relatedIdentifiers": ["QCVN 05:2023/BTNMT", "WHO Global Air Quality Guidelines 2021"],
+  "contact": "<tvt2007cute@gmail.com>"
+}
